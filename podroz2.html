@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Motyw podróży – powtórka do matury</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* --------------------
+           RESET & BAZA
+        -----------------------*/
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --------------------
+           LAYOUT
+        -----------------------*/
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #f9fafb;
+      padding: 2rem 1rem 1rem;
+      /* WIĘKSZY padding u góry */
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin-top: .3rem;
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 2rem;
+      padding: 0 1rem 3rem;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    /* --------------------
+           NAV SEKCJI
+        -----------------------*/
+    .nav-container {
+      margin-top: 1.1rem;
+      /* trochę niżej niż wcześniej */
+      overflow-x: auto;
+      overflow-y: visible;
+      /* żeby hover nie był ucinany */
+      padding-bottom: .3rem;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-list li {
+      white-space: nowrap;
+    }
+
+    .nav-button {
+      border-radius: 999px;
+      border: 1px solid rgba(191, 219, 254, .9);
+      background: rgba(15, 23, 42, 0.05);
+      padding: 0.35rem 0.8rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: #eff6ff;
+      transition: background 0.15s, box-shadow 0.15s, border-color .15s, transform 0.1s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-button:hover {
+      background: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.35);
+      transform: translateY(-1px);
+      /* mniejszy ruch do góry */
+      z-index: 1000;
+    }
+
+    .nav-button.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #eff6ff;
+    }
+
+    /* --------------------
+           KARTY & TYPOGRAFIA
+        -----------------------*/
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.1rem 1.2rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .card+.card {
+      margin-top: 1rem;
+    }
+
+    h2.section-title {
+      font-size: 1.35rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid #dbeafe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0.35rem 0;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.3fr);
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-heading {
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+      margin-top: 0.35rem;
+      margin-bottom: 0.15rem;
+      font-weight: 600;
+    }
+
+    .tip {
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    /* --------------------
+           STOPKA
+        -----------------------*/
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 1rem;
+    }
+
+    /* Łagodne przewijanie */
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Motyw podróży – powtórka do matury</h1>
+      <p class="subtitle">
+        Podróż w literaturze: wyprawa, tułaczka, pielgrzymka, droga do domu i ucieczka przed światem.
+      </p>
+
+      <div class="nav-container">
+        <ul class="nav-list" id="topNav">
+          <li><button class="nav-button active" data-target="ogolnie">Opis motywu</button></li>
+          <li><button class="nav-button" data-target="biblia">Biblia</button></li>
+          <li><button class="nav-button" data-target="odyseja">Odyseja</button></li>
+          <li><button class="nav-button" data-target="boska-komedia">Boska Komedia</button></li>
+          <li><button class="nav-button" data-target="giaur">Giaur</button></li>
+          <li><button class="nav-button" data-target="sonety-krymskie">Sonety Krymskie</button></li>
+          <li><button class="nav-button" data-target="kordian">Kordian</button></li>
+          <li><button class="nav-button" data-target="potop">Potop</button></li>
+          <li><button class="nav-button" data-target="jadro-ciemnosci">Jądro ciemności</button></li>
+          <li><button class="nav-button" data-target="ferdydurke">Ferdydurke</button></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- OPIS OGÓLNY MOTYWU -->
+    <section id="ogolnie">
+      <div class="card">
+        <h2 class="section-title">
+          Na czym polega motyw podróży w literaturze?
+        </h2>
+        <div class="grid">
+          <div>
+            <p>
+              Motyw <span class="highlight">podróży</span> należy do najstarszych i najczęściej powracających
+              w literaturze. Podróż to nie tylko przemieszczenie się bohatera z miejsca na miejsce, ale
+              przede wszystkim <strong>zmiana</strong>, której doświadcza po drodze. W utworach literackich
+              wyprawa bywa próbą charakteru, ucieczką przed niebezpieczeństwem, poszukiwaniem lepszego życia,
+              pielgrzymką religijną albo drogą powrotu do domu. Autorzy chętnie wykorzystują ten motyw, bo
+              pozwala on łączyć akcję przygodową z rozwojem psychologicznym postaci.
+            </p>
+            <p>
+              W starszych tekstach podróż często wiąże się z wiarą i misją – bohater wyrusza, aby spełnić
+              wolę Boga, szerzyć religię albo bronić ojczyzny. Później, zwłaszcza w romantyzmie, na pierwszy
+              plan wysuwa się <strong>tułaczka</strong> jednostki rozdartej wewnętrznie: bohater szuka
+              swojego miejsca w świecie, podróżuje po różnych krajach, ale nigdzie nie czuje się u siebie.
+              W literaturze pozytywistycznej wyprawa może być związana z pracą, nauką, postępem technicznym
+              i próbą poprawy losu. W XX wieku podróże coraz częściej ujawniają chaos historii, kryzys
+              wartości i zagubienie człowieka.
+            </p>
+          </div>
+          <div>
+            <p class="mini-heading">Jak mówić o motywie podróży na maturze?</p>
+            <p>
+              W wypracowaniu warto pokazać, że podróż ma zawsze przynajmniej dwa wymiary: zewnętrzny i
+              wewnętrzny. Bohater zmienia miejsce pobytu, ale jednocześnie zmienia się sam – dojrzewa,
+              traci złudzenia, odnajduje cel albo uświadamia sobie, że żadnego jasnego celu nie ma.
+              Motyw podróży dobrze nadaje się do łączenia bardzo różnych tekstów, bo znajdziesz go zarówno
+              w Biblii, jak i w powieściach XIX czy XX wieku. Należy przy każdym przykładzie
+              odpowiedzieć na pytanie, <em>po co</em> bohater wyrusza w drogę i jak ta droga wpływa na jego
+              sposób patrzenia na świat.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIBLIA -->
+    <section id="biblia">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Starożytność</span> Biblia – wybrane fragmenty
+        </h2>
+        <p>
+          W Biblii motyw podróży pojawia się bardzo często i zwykle ma charakter religijny. Abraham wyrusza
+          w drogę z rodzinnej ziemi, ponieważ Bóg każe mu opuścić dotychczasowy dom i zaufać obietnicy nowej
+          ojczyzny. Podróż nie jest tu celem samym w sobie – ma prowadzić do spełnienia Bożego planu. Jeszcze
+          wyraźniej widać to w historii wyjścia Izraelitów z Egiptu: lud wybrany pod przewodnictwem Mojżesza
+          wędruje przez pustynię do Ziemi Obiecanej. Droga jest długa, trudna, pełna zwątpień i buntów,
+          ale dopiero przejście przez nią pozwala narodzić się wspólnocie narodu.
+        </p>
+        <p>
+          W psalmach i innych księgach Starego Testamentu życie człowieka bywa porównywane do wędrówki pełnej
+          niebezpieczeństw, w której jedynym pewnym przewodnikiem jest Bóg. Podróż ma więc sens wtedy, gdy
+          odbywa się w zaufaniu do Niego. W biblijnym ujęciu motyw podróży łączy się z tematami
+          pielgrzymowania, posłuszeństwa, poszukiwania wolności i nowego początku. Dla maturzysty może to być
+          znakomity punkt odniesienia, gdy trzeba pokazać religijny wymiar drogi bohatera i związek wędrówki
+          z realizacją wyższej misji.
+        </p>
+      </div>
+    </section>
+
+    <!-- ODYSEJA -->
+    <section id="odyseja">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Starożytność</span> „Odyseja” – Homer
+        </h2>
+        <p>
+          „Odyseja” to podstawowy tekst dla motywu podróży. Odys po zakończeniu wojny trojańskiej przez wiele
+          lat próbuje wrócić do rodzinnej Itaki. Jego droga wiedzie przez wrogie lądy i morza, zamieszkałe
+          przez potwory, czarodziejki i wrogich ludzi. Bohater musi wykazać się sprytem, odwagą i wytrwałością,
+          a każda kolejna przeszkoda wystawia na próbę jego lojalność wobec rodziny i pragnienie powrotu.
+        </p>
+        <p>
+          Podróż Odyseusza można odczytać jako drogę do odzyskania dawnego ładu: domu, władzy, rodziny,
+          poczucia tożsamości. To, że wyprawa trwa tak długo i jest tak trudna, podkreśla wartość celu –
+          Itaka staje się symbolem miejsca, w którym człowiek czuje się naprawdę „u siebie”. W starożytnej
+          epopei motyw podróży pozwala połączyć element przygodowy z refleksją nad tym, kim jest bohater,
+          co go definiuje i w jaki sposób doświadczenia zdobyte na morzu kształtują jego charakter.
+        </p>
+      </div>
+    </section>
+
+    <!-- BOSKA KOMEDIA -->
+    <section id="boska-komedia">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Średniowiecze</span> „Boska Komedia” – Dante Alighieri
+        </h2>
+        <p>
+          W „Boskiej Komedii” Dante opisuje podróż przez zaświaty: Piekło, Czyściec i Raj. To niezwykła
+          wędrówka, bo jej przestrzeń jest całkowicie inna niż ziemska, a towarzyszami bohatera są
+          Wergiliusz i Beatrycze. Podróż rozpoczyna się w „ciemnym lesie”, który symbolizuje zagubienie
+          moralne i duchowe. Kolejne kręgi Piekła, tarasy Czyśćca i sfery Nieba układają się w spójną drogę,
+          na której człowiek poznaje konsekwencje grzechów i możliwość oczyszczenia.
+        </p>
+        <p>
+          Ta wyjątkowa podróż ma charakter dydaktyczny i alegoryczny. Pozwala autorowi przedstawić średniowieczną
+          wizję świata, w której każdy czyn ma swoje miejsce w Bożym porządku. Bohater dzięki wyprawie
+          odzyskuje orientację w rzeczywistości: z chaosu ciemnego lasu trafia do ładu zbudowanego na sprawiedliwości
+          i miłosierdziu. Motyw podróży służy tu nie do pokazania przygód, ale do przeprowadzenia czytelnika
+          przez swoisty „przewodnik po zaświatach”, który ma skłonić do refleksji nad własnym życiem.
+        </p>
+      </div>
+    </section>
+
+    <!-- GIAUR -->
+    <section id="giaur">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Romantyzm</span> „Giaur” – George Gordon Byron
+        </h2>
+        <p>
+          W „Giaurze” przestrzeń orientalna – wybrzeża, morze, klasztor – tworzy tło dla wędrówki
+          głównego bohatera. Jego podróże po krajach Wschodu nie są dokładnie opisane jak u Homera,
+          ale wyczuwalne jest poczucie tułaczki, wyobcowania i braku zakorzenienia. Giaur jest kimś,
+          kto ciągle jest w drodze, nie ma prawdziwego domu, a jego przemieszczanie się po świecie
+          podkreśla samotność i wewnętrzny niepokój.
+        </p>
+        <p>
+          Po śmierci Leili wędrówka bohatera zmienia swój charakter: staje się uciekaniem przed wspomnieniami
+          i poczuciem winy. Nawet gdy schroni się w klasztorze, nie znajduje ukojenia, a jego przeszłość
+          wciąż za nim „podróżuje”. W romantycznym ujęciu podróż w „Giaurze” nie prowadzi do spełnienia
+          ani uporządkowania świata. To raczej obraz człowieka, który nie potrafi zatrzymać się w żadnym
+          miejscu, bo wszędzie towarzyszy mu ból i świadomość winy.
+        </p>
+      </div>
+    </section>
+
+    <!-- SONETY KRYMSKIE -->
+    <section id="sonety-krymskie">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Romantyzm</span> „Sonety krymskie” – Adam Mickiewicz
+        </h2>
+        <p>
+          W „Sonetach krymskich” motyw podróży pojawia się w postaci wyprawy po egzotycznym Krymie. Pielgrzym
+          przemierza górskie szlaki, stepy i nadmorskie krajobrazy, obserwuje przyrodę i kulturę orientalnego
+          świata. Opisy podróży są bardzo plastyczne, pełne zmysłowych detali, co pozwala czytelnikowi
+          „zobaczyć” nieznane miejsca. Jednocześnie jednak za zachwytem egzotyką kryje się głęboka tęsknota
+          za ojczyzną.
+        </p>
+        <p>
+          Ta romantyczna podróż to więc jednocześnie poznawanie nowego i nieustanne wspominanie starego.
+          Pielgrzym nigdzie nie czuje się u siebie: świat Wschodu jest fascynujący, ale obcy, natomiast
+          Polska pozostaje daleko i istnieje głównie w pamięci. Podróż staje się tu sposobem wyrażenia
+          doświadczenia emigracji – ciągłego bycia „pomiędzy” różnymi miejscami, bez możliwości prawdziwego
+          powrotu do domu.
+        </p>
+      </div>
+    </section>
+
+    <!-- KORDIAN -->
+    <section id="kordian">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Romantyzm</span> „Kordian” – Juliusz Słowacki
+        </h2>
+        <p>
+          W II akcie „Kordiana” tytułowy bohater wyrusza w podróż po Europie. Odwiedza m.in. Londyn,
+          gdzie obserwuje świat oparty na kulcie pieniądza i interesu; Rzym i Watykan, gdzie doświadcza
+          rozczarowania postawą papieża wobec sprawy polskiej; wreszcie dociera na szczyt Mont Blanc,
+          gdzie przeżywa moment mistycznego uniesienia. Ta podróż ma charakter poznawczy: Kordian
+          konfrontuje swoje młodzieńcze ideały z realiami politycznymi i społecznymi różnych krajów.
+        </p>
+        <p>
+          Dzięki wyprawie bohater zaczyna inaczej myśleć o Polsce i swojej roli w historii. Podróż
+          wytrąca go z naiwnego marzycielstwa i rodzi w nim przekonanie, że jednostka może stać się
+          „Polskim Winkelriedem”, czyli kimś, kto poświęca się za naród. Motyw podróży w „Kordianie”
+          łączy więc doświadczenie indywidualne z narodowym – dopiero w kontakcie z obcymi krajami
+          bohater uświadamia sobie własną przynależność i odpowiedzialność za ojczyznę.
+        </p>
+      </div>
+    </section>
+
+    <!-- POTOP -->
+    <section id="potop">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Pozytywizm</span> „Potop” – Henryk Sienkiewicz
+        </h2>
+        <p>
+          „Potop” przedstawia Rzeczpospolitą ogarniętą wojną ze Szwedami, a losy Andrzeja Kmicica
+          są nierozerwalnie związane z nieustannym przemieszczaniem się bohatera. Kmicic podróżuje
+          między różnymi regionami kraju, uczestniczy w walkach, przemieszcza się z wojskami, dociera
+          m.in. pod Częstochowę. Jego droga po mapie Polski odzwierciedla przemianę moralną: od lekkomyślnego
+          awanturnika, który opowiada się po stronie zdrajców, do żołnierza wiernie służącego ojczyźnie.
+        </p>
+        <p>
+          Podróż w świecie „Potopu” jest więc związana z wojną i zagrożeniem, ale jednocześnie daje szansę
+          na odkupienie win. Kmicic, przemierzając kraj, widzi skutki najazdu i poznaje bohaterstwo zwykłych ludzi.
+          To właśnie w drodze dojrzewa do decyzji, by porzucić egoizm i poświęcić się dla dobra wspólnego.
+          Motyw podróży łączy tu perspektywę jednostki z szerokim tłem historycznym.
+        </p>
+      </div>
+    </section>
+
+    <!-- JĄDRO CIEMNOŚCI -->
+    <section id="jadro-ciemnosci">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Modernizm / XX wiek</span> „Jądro ciemności” – Joseph Conrad
+        </h2>
+        <p>
+          „Jądro ciemności” opowiada o podróży Marlowa w górę rzeki Kongo, do stacji, w której przebywa
+          tajemniczy Kurtz. Z pozoru jest to wyprawa w głąb Afryki, związana z handlem i kolonialną
+          działalnością europejskiej kompanii. W rzeczywistości jednak rzeka staje się drogą w głąb
+          ludzkiej natury, a dżungla – przestrzenią, w której znikają europejskie maski kultury
+          i cywilizacji. Im dalej w głąb kontynentu, tym bardziej bohaterowie konfrontują się z przemocą,
+          chciwością i moralnym zepsuciem.
+        </p>
+        <p>
+          Podróż Marlowa ma więc podwójny wymiar: geograficzny i psychologiczny. Z jednej strony obserwuje
+          on kolonialny system wyzysku tubylców, z drugiej – stopniowo odkrywa prawdę o Kurtzu, który
+          „w środku ciemności” porzucił wszelkie hamulce moralne. Droga w górę rzeki staje się metaforą
+          zanurzania się w „ciemność” kryjącą się w człowieku. Motyw podróży służy tutaj do pokazania,
+          że wyprawa w nieznane może odsłonić nie tylko obce kultury, ale także mroczne oblicze własnej
+          cywilizacji.
+        </p>
+      </div>
+    </section>
+
+    <!-- FERDYDURKE -->
+    <section id="ferdydurke">
+      <div class="card">
+        <h2 class="section-title">
+          <span class="pill">Dwudziestolecie międzywojenne</span> „Ferdydurke” – Witold Gombrowicz
+        </h2>
+        <p>
+          W „Ferdydurke” podróż nie polega na dalekich wyprawach po świecie, ale na przemieszczaniu się
+          między różnymi środowiskami społecznymi. Józio trafia najpierw do szkoły, potem do sarmackiego
+          dworku na wsi, a następnie do mieszczańskiego domu Młodziaków. Każde z tych miejsc narzuca mu
+          inną „Formę”: raz jest upupionym uczniem, raz gościem w archaicznym szlacheckim świecie, raz
+          elementem nowoczesnej, „postępowej” rodziny. Jego małe podróże po Polsce pokazują, jak bardzo
+          człowiek podlega presji otoczenia.
+        </p>
+        <p>
+          Motyw podróży w „Ferdydurke” wiąże się więc z krytyką społecznych masek. Bohater, przemieszczając
+          się między kolejnymi miejscami, nie znajduje przestrzeni naprawdę wolnej od konwencji. Zmiana
+          adresu nie rozwiązuje problemu, bo wraz z podróżą zmieniają się tylko formy zniewolenia.
+          Ten sposób wykorzystania motywu podróży dobrze pokazuje, jak w XX wieku literatura potrafi
+          zamienić zwykły przejazd pociągiem czy wyjazd „na wieś” w opowieść o problemie autentyczności
+          i tożsamości jednostki.
+        </p>
+      </div>
+    </section>
+
+    <!-- PODSUMOWANIE -->
+    <section>
+      <div class="card">
+        <h2 class="section-title">
+          Podsumowanie
+        </h2>
+        <p>
+          Przy pisaniu wypracowania o motywie podróży możesz zestawiać bardzo różne utwory: od biblijnej
+          pielgrzymki i powrotu Odyseusza do domu, przez romantyczne tułaczki po świecie i podróże
+          po Europie w „Kordianie”, aż po nowoczesne wyprawy, które demaskują brutalność kolonializmu
+          („Jądro ciemności”) czy presję społecznych form („Ferdydurke”). W każdym przykładzie warto
+          pokazać, jak droga, którą przebywa bohater, wpływa na jego sposób widzenia świata i kim staje się
+          po zakończeniu (lub przerwaniu) podróży.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Strona powtórkowa – Motyw podróży - Mateusz Wickel
+    </footer>
+  </main>
+
+  <script>
+    const headerOffset = 185;
+    const buttons = document.querySelectorAll(".nav-button");
+    const sections = document.querySelectorAll("main section[id]");
+
+    const navMap = {};
+    buttons.forEach(btn => {
+      navMap[btn.dataset.target] = btn;
+    });
+
+    function setActiveButton(id) {
+      buttons.forEach(b => b.classList.remove("active"));
+      if (navMap[id]) {
+        navMap[id].classList.add("active");
+      }
+    }
+
+    // Kliknięcie przycisku – scroll + aktywny stan
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const section = document.getElementById(targetId);
+
+        const elementPosition = section.getBoundingClientRect().top + window.pageYOffset;
+        const offsetPosition = elementPosition - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: "smooth"
+        });
+
+        setActiveButton(targetId);
+      });
+    });
+
+    // Podświetlanie przy przewijaniu – IntersectionObserver
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              setActiveButton(entry.target.id);
+            }
+          });
+        },
+        {
+          root: null,
+          threshold: 0.4,
+          rootMargin: `-${headerOffset}px 0px -40% 0px`
+        }
+      );
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+  </script>
+</body>
+
+</html>
